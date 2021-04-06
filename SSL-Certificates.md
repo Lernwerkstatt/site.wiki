@@ -36,7 +36,13 @@ app.get('/.well-known/acme-challenge/:content', function(req, res) {
 1. If all goes as planned, certbot will tell you everything worked and display the location of the created certs. You'll use this location in the next step. Note that you might not be able to inspect the contents of the folder due to OS permissions. If in doubt, sudo ls /etc/letsencrypt/live/www.example.com to see if the files exist.
 
 ## Convert
-Convert `.pem` to `.pfx` with openssl `sudo openssl pkcs12 -inkey /etc/letsencrypt/live/www.die-lernwerkstatt.org/privkey.pem -in /etc/letsencrypt/live/www.die-lernwerkstatt.org/fullchain.pem -export -out ~/Documents/cert.pfx`
+Convert `.pem` to `.pfx` with openssl:
+
+```shell
+sudo openssl pkcs12 -inkey /etc/letsencrypt/live/www.die-lernwerkstatt.org/privkey.pem -in /etc/letsencrypt/live/www.die-lernwerkstatt.org/fullchain.pem -export -out ~/Documents/www-cert.pfx
+sudo openssl pkcs12 -inkey /etc/letsencrypt/live/die-lernwerkstatt.org/privkey.pem -in /etc/letsencrypt/live/die-lernwerkstatt.org/fullchain.pem -export -out ~/Documents/cert.pfx
+```
+
 
 ## Upload
 
